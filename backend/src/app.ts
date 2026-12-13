@@ -1,3 +1,6 @@
+import path from 'node:path';
+import fs from 'node:fs';
+
 import express, {
   Request,
   Response,
@@ -60,7 +63,22 @@ app.use('/api', (_req, res) => {
     message: 'API endpoint not found'
   });
 });
+// Serve React production frontend
+const frontendPath = path.resolve(
+  __dirname,
+  '../../frontend/dist'
+);
 
+if (fs.existsSync(frontendPath)) {
+  app.use(express.static(frontendPath));
+
+  // React Router fallback
+  app.get('/{*splat}', (_req, res) => {
+    res.sendFile(
+      path.join(frontendPath, 'index.html')
+    );
+  });
+}
 app.use((
   error: Error & { status?: number },
   _req: Request,
