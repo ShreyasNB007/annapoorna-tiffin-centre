@@ -48,7 +48,7 @@ jobs:
         working-directory: frontend
         run: npm run build
 
-  deploy:
+    deploy:
     name: Deploy to Render
     runs-on: ubuntu-latest
 
@@ -66,14 +66,15 @@ jobs:
       - name: Trigger Render deployment
         env:
           RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+
         run: |
           if [ -z "$RENDER_DEPLOY_HOOK" ]; then
-            echo "Render deployment hook is not configured yet."
-            echo "Skipping deployment until Phase 7."
-            exit 0
+            echo "Render deployment secret is missing."
+            exit 1
           fi
 
           curl --fail --silent --show-error \
+            --max-time 60 \
             --request POST \
             "$RENDER_DEPLOY_HOOK"
 
