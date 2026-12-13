@@ -1,21 +1,60 @@
-function App() {
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate
+} from 'react-router-dom';
+
+import { ModeProvider } from './context/ModeContext';
+
+import Layout from './components/Layout';
+
+import Dashboard from './pages/Dashboard';
+import PlaceOrder from './pages/PlaceOrder';
+import KitchenDashboard from './pages/KitchenDashboard';
+import OrderHistory from './pages/OrderHistory';
+
+export default function App() {
   return (
-    <div className="min-h-screen bg-orange-50 flex items-center justify-center">
-      <div className="text-center p-8">
-        <h1 className="text-4xl font-bold text-orange-600">
-          Annapoorna Tiffin Centre
-        </h1>
+    <BrowserRouter>
 
-        <p className="mt-4 text-lg text-gray-600">
-          Lunch Order & Kitchen Management System
-        </p>
+      <ModeProvider>
 
-        <p className="mt-4 font-semibold text-green-600">
-          Frontend is running successfully!
-        </p>
-      </div>
-    </div>
-  )
+        <Routes>
+
+          <Route element={<Layout />}>
+
+            <Route
+              index
+              element={<Dashboard />}
+            />
+
+            <Route
+              path="/order"
+              element={<PlaceOrder />}
+            />
+
+            <Route
+              path="/kitchens"
+              element={<KitchenDashboard />}
+            />
+
+            <Route
+              path="/history"
+              element={<OrderHistory />}
+            />
+
+            <Route
+              path="*"
+              element={<Navigate to="/" replace />}
+            />
+
+          </Route>
+
+        </Routes>
+
+      </ModeProvider>
+
+    </BrowserRouter>
+  );
 }
-
-export default App
